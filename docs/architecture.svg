@@ -1,0 +1,63 @@
+<svg viewBox="0 0 1200 480" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#D6001C"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="480" fill="#FAFAFA"/>
+
+  <text x="600" y="45" text-anchor="middle" font-family="Georgia, serif" font-size="26" font-weight="bold" fill="#1A1A1A">RocPorter Architecture</text>
+  <text x="600" y="70" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-style="italic" fill="#6B6B6B">CUDA source runs through analysis and translation in parallel, then merges into one report</text>
+
+  <!-- CUDA Source -->
+  <rect x="30" y="170" width="140" height="100" rx="10" fill="#1A1A1A"/>
+  <text x="100" y="215" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" font-weight="bold" fill="#FFFFFF">CUDA Source</text>
+  <text x="100" y="235" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#CCCCCC">Pasted .cu code</text>
+
+  <!-- split arrows -->
+  <path d="M170,200 L245,130" stroke="#D6001C" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M170,240 L245,310" stroke="#D6001C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Source Analyzer (top path) -->
+  <rect x="250" y="80" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1.5"/>
+  <text x="360" y="108" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1A1A1A">Source Analyzer</text>
+  <text x="360" y="126" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">source-analyzer/patterns.ts</text>
+  <text x="360" y="142" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">Pattern-based feature detection</text>
+  <text x="360" y="160" text-anchor="middle" font-family="Arial, sans-serif" font-size="9.5" fill="#D6001C">+ mask-width-check.ts</text>
+
+  <!-- Translator (bottom path) -->
+  <rect x="250" y="270" width="220" height="100" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1.5"/>
+  <text x="360" y="298" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1A1A1A">Translator</text>
+  <text x="360" y="316" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">translator.ts + mappings.ts</text>
+  <text x="360" y="332" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">Deterministic CUDA → HIP</text>
+  <text x="360" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">source rewriting</text>
+
+  <path d="M470,130 L545,205" stroke="#D6001C" stroke-width="2" marker-end="url(#arrow)"/>
+  <path d="M470,320 L545,235" stroke="#D6001C" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Migration Engine -->
+  <rect x="550" y="170" width="200" height="100" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1.5"/>
+  <text x="650" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1A1A1A">Migration Engine</text>
+  <text x="650" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">migrationEngine.ts</text>
+  <text x="650" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">ROCm Readiness, difficulty,</text>
+  <text x="650" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">effort, roadmap</text>
+
+  <path d="M750,220 L825,220" stroke="#D6001C" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Report Generator -->
+  <rect x="830" y="170" width="180" height="100" rx="10" fill="#FFFFFF" stroke="#E4E4E4" stroke-width="1.5"/>
+  <text x="920" y="205" text-anchor="middle" font-family="Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#1A1A1A">Report Generator</text>
+  <text x="920" y="223" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">reportGenerator.ts</text>
+  <text x="920" y="239" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">Structured developer-</text>
+  <text x="920" y="253" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" fill="#6B6B6B">facing report</text>
+
+  <path d="M1010,220 L1055,220" stroke="#D6001C" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+  <!-- Output -->
+  <rect x="1060" y="170" width="120" height="100" rx="10" fill="#1A1A1A"/>
+  <text x="1120" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">HIP Output +</text>
+  <text x="1120" y="230" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="bold" fill="#FFFFFF">Report</text>
+
+  <text x="600" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="10.5" fill="#9A9A9A">Note: an earlier AST-based parser/analyzer/translator/reporter module exists in the codebase as scaffolding for a future release; it is not wired into the app and is not shown here.</text>
+</svg>

@@ -1,0 +1,251 @@
+/* Fonts loaded via <link> in index.html to avoid cross-origin stylesheet SecurityErrors */
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-heading: "JetBrains Mono", ui-monospace, monospace;
+
+  /* ── VS Code Dark Theme Palette ── */
+  --color-bg-primary: #1e1e1e;
+  --color-bg-secondary: #252526;
+  --color-bg-tertiary: #2d2d2d;
+  --color-bg-hover: #37373d;
+  --color-bg-active: #3c3c3c;
+  --color-bg-input: #3c3c3c;
+  
+  --color-border: #3c3c3c;
+  --color-border-light: #474747;
+  --color-border-accent: #007acc;
+  
+  --color-text-primary: #cccccc;
+  --color-text-secondary: #969696;
+  --color-text-muted: #6e6e6e;
+  --color-text-disabled: #4d4d4d;
+  
+  --color-accent: #4ec9b0;
+  --color-accent-hover: #5ad0b8;
+  --color-accent-dim: #3a8a7a;
+  
+  --color-destructive: #f14c4c;
+  --color-destructive-hover: #d73a3a;
+  --color-warning: #cca700;
+  --color-info: #3794ff;
+
+  /* GitHub card colors */
+  --color-card-bg: #1b1b1b;
+  --color-card-border: #303030;
+  --color-card-hover: #212121;
+
+  --animate-fade-in: fade-in 0.2s ease-out;
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  --animate-slide-up: slide-up 0.25s ease-out;
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ── VS Code scrollbar ── */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #424242;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #4f4f4f;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+/* ── Base reset ── */
+html {
+  font-size: 13px;
+}
+body {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  overflow: hidden;
+  margin: 0;
+}
+
+/* ── Interactive states ── */
+button:active {
+  transform: scale(0.97);
+  transition: transform 100ms ease-out;
+}
+button:focus-visible {
+  outline: 1px solid var(--color-border-accent);
+  outline-offset: 2px;
+}
+
+/* ── Divider drag handle ── */
+.divider-drag {
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+  position: relative;
+  z-index: 10;
+}
+.divider-drag::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-border);
+  width: 1px;
+  margin: 0 auto;
+  transition: background 150ms ease, width 150ms ease;
+}
+.divider-drag:hover::after {
+  background: var(--color-border-accent);
+  width: 2px;
+}
+
+/* ── Editor container ── */
+.editor-container .monaco-editor {
+  border-radius: 0;
+}
+.editor-container .monaco-editor .margin {
+  background: var(--color-bg-primary) !important;
+}
+
+/* ── Collapsible card ── */
+.card-collapsible {
+  border: 1px solid var(--color-card-border);
+  border-radius: 6px;
+  background: var(--color-card-bg);
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+.card-collapsible:hover {
+  border-color: var(--color-border-light);
+}
+.card-header {
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.card-header:focus-visible {
+  outline: 1px solid var(--color-border-accent);
+  outline-offset: -1px;
+}
+.card-chevron {
+  transition: transform 200ms ease;
+}
+.card-chevron.open {
+  transform: rotate(90deg);
+}
+.card-body {
+  overflow: hidden;
+  transition: max-height 300ms ease, opacity 250ms ease;
+  max-height: 0;
+  opacity: 0;
+}
+.card-body.open {
+  max-height: 2000px;
+  opacity: 1;
+}
+
+/* ── Placeholder overlay for empty editors ── */
+.editor-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 10;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  padding: 0 24px;
+  text-align: center;
+}
+
+/* ── Pulse dot animation ── */
+.pulse-dot {
+  position: relative;
+}
+.pulse-dot::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 var(--ring-color, var(--color-accent)); }
+  70% { box-shadow: 0 0 0 4px transparent; }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* ── Pipeline step styles ── */
+.pipeline-step {
+  position: relative;
+  z-index: 1;
+  transition: transform 200ms ease;
+}
+.pipeline-step:hover {
+  transform: translateY(-1px);
+}
+.pipeline-step.complete .pipeline-node {
+  box-shadow: 0 0 8px rgba(78, 201, 176, 0.3);
+}
+.pipeline-step.active .pipeline-node {
+  box-shadow: 0 0 12px rgba(78, 201, 176, 0.5);
+  animation: node-pulse 2s ease-in-out infinite;
+}
+@keyframes node-pulse {
+  0%, 100% { box-shadow: 0 0 8px rgba(78, 201, 176, 0.3); }
+  50% { box-shadow: 0 0 16px rgba(78, 201, 176, 0.6); }
+}
+
+/* ── Pipeline connector line animation ── */
+.pipeline-connector {
+  position: relative;
+  height: 2px;
+  flex: 1;
+  min-width: 16px;
+  background: var(--color-bg-hover);
+  overflow: hidden;
+}
+.pipeline-connector.done::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  animation: connector-fill 400ms ease-out forwards;
+  transform-origin: left;
+}
+@keyframes connector-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ── Step entrance stagger ── */
+.pipeline-stagger > * {
+  opacity: 0;
+  animation: pipeline-enter 300ms ease-out forwards;
+}
+.pipeline-stagger > *:nth-child(1) { animation-delay: 50ms; }
+.pipeline-stagger > *:nth-child(2) { animation-delay: 120ms; }
+.pipeline-stagger > *:nth-child(3) { animation-delay: 190ms; }
+.pipeline-stagger > *:nth-child(4) { animation-delay: 260ms; }
+.pipeline-stagger > *:nth-child(5) { animation-delay: 330ms; }
+@keyframes pipeline-enter {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

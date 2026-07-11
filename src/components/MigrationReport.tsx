@@ -292,7 +292,7 @@ function DifficultyGauge({ summary }: { summary: MigrationSummary }) {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {/* Left — Circular Gauge */}
       <div className="flex items-center justify-center">
-        <CircularGauge value={readiness} label="READINESS" size={130} />
+        <CircularGauge value={readiness} label="READY" size={130} />
       </div>
 
       {/* Middle — Severity & Metrics */}

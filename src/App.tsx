@@ -10,22 +10,6 @@ import {
 } from './engine';
 import type { DeveloperReport, SourceAnalysisResult } from './engine';
 
-/**
- * Build a download filename from the pasted source.
- *
- * RocPorter currently accepts pasted CUDA source only — there is no file
- * upload, so no original filename is ever available to preserve. As the
- * closest equivalent, we use the name of the first __global__ kernel found
- * in the source (e.g. `vectorAdd` -> `vectorAdd.hip.cpp`), matching common
- * CUDA file-naming convention. Falls back to a generic name if no kernel
- * name can be found.
- */
-function deriveDownloadFileName(source: string): string {
-  const match = source.match(/__global__\s+(?:void|[\w:<>]+)\s+(\w+)\s*\(/);
-  const base = match?.[1] || 'migrated_kernels';
-  return `${base}.hip.cpp`;
-}
-
 export default function App() {
   const [cudaSource, setCudaSource] = useState('');
   const [hipOutput, setHipOutput] = useState('');
@@ -77,12 +61,12 @@ export default function App() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = deriveDownloadFileName(cudaSource);
+    a.download = 'migrated_kernels.hip.cpp';
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-  }, [hipOutput, cudaSource]);
+  }, [hipOutput]);
 
   return (
     <div className="flex flex-col h-dvh w-screen overflow-hidden bg-bg-primary">
@@ -96,8 +80,8 @@ export default function App() {
         isTranslating={isTranslating}
       />
 
-      {/* Editor Workspace — dominant ~70% of viewport, never squeezed */}
-      <div className="flex-1 flex flex-col min-h-[55vh] overflow-hidden">
+      {/* Editor Workspace — ~52% of viewport, side-by-side code comparison */}
+      <div className="h-[52vh] flex flex-col min-h-0 overflow-hidden">
         <EditorPanel
           cudaSource={cudaSource}
           hipOutput={hipOutput}
@@ -122,8 +106,8 @@ export default function App() {
         )}
       </div>
 
-      {/* Bottom Panel — collapsible report or empty state, scrollable, capped */}
-      <div className="shrink-0 overflow-y-auto border-t border-border" style={{ maxHeight: '35vh' }}>
+      {/* Bottom Panel — report with ample space, scrollable */}
+      <div className="flex-1 overflow-y-auto border-t border-border min-h-0">
         {report && analysisResult ? (
           <MigrationReport
             report={report}

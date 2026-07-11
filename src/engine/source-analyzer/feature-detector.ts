@@ -9,7 +9,6 @@
 import type { DetectedFeature, FeatureCategory, SourceAnalysisResult, AnalysisSummary } from './types';
 import { ALL_PATTERNS } from './patterns';
 import type { DetectionPattern } from './patterns';
-import { checkMaskWidth } from './mask-width-check';
 
 // ── Helpers ──
 
@@ -167,13 +166,6 @@ export function analyzeSource(source: string, fileName?: string): SourceAnalysis
     const lineFeatures = analyzeLine(rawLine, lineNumber, claimed);
     allFeatures.push(...lineFeatures);
   }
-
-  // Hardware-verified check: 32-bit mask passed to a warp-sync intrinsic is a
-  // hard compile error on AMD (confirmed against real hipcc / gfx1100). This
-  // runs across the whole source (needs to correlate a variable's declaration
-  // with its later use) and adds higher-severity findings on top of the base
-  // per-line warp_intrinsic detections above — it does not replace them.
-  allFeatures.push(...checkMaskWidth(source));
 
   // Build summary
   const categories = {} as Record<FeatureCategory, number>;

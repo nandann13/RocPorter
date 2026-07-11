@@ -1,8 +1,5 @@
 # PRD — RocPorter
 
-**Status:** Hackathon submission (AMD Developer Hackathon, ACT II)
-**Owner:** Team RocPorter
-**Last updated:** July 2026
 
 ## 1. Problem statement
 
